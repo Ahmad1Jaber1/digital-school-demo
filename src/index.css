@@ -1,0 +1,74 @@
+@import '@fontsource/cairo/400.css';
+@import '@fontsource/cairo/600.css';
+@import '@fontsource/cairo/700.css';
+@import '@fontsource/cairo/800.css';
+@import '@fontsource/cairo/900.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/inter/900.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* AL-JADRIYA gold (#DA9A2B) as RGB channels — overridden by the branding switcher. */
+  --brand-primary: 218 154 43;
+  --brand-dark: 188 134 41;
+  --brand-darker: 149 107 37;
+  --brand-light: 235 200 140;
+  --brand-soft: 251 240 220;
+  --brand-soft-2: 252 246 236;
+  --brand-on: #141c2e;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  html.lang-ar body { font-family: theme('fontFamily.ar'); }
+  html.lang-en body { font-family: theme('fontFamily.en'); }
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-feature-settings: 'tnum' 0;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { @apply font-extrabold tracking-tight text-navy-800; }
+  html.lang-en h1, html.lang-en h2 { letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid rgb(var(--brand-primary)); outline-offset: 2px; border-radius: 8px; }
+  button { -webkit-user-select: none; user-select: none; }
+  ::selection { background: rgb(var(--brand-primary) / .3); }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .card-dark { @apply rounded-2xl border border-white/10 bg-navy-800 text-white; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  html.lang-en .btn-upper { @apply uppercase tracking-wide; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition placeholder:text-ink-mute focus:border-gold-500 focus:ring-4 focus:ring-gold-500/15; }
+  .label { @apply mb-1.5 block text-sm font-bold text-ink-soft; }
+  .skeleton { @apply rounded-lg; background: linear-gradient(90deg, #eef1f5 25%, #f7f9fb 50%, #eef1f5 75%); background-size: 800px 100%; animation: shimmer 1.4s linear infinite; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: #c8d0dc transparent; }
+  .flip-rtl { }
+  html[dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+  .kid-font { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+  .dot-grid { background-image: radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1px); background-size: 22px 22px; }
+}
+
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Print stylesheet — used for "Export PDF" in reports. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-area { box-shadow: none !important; border: none !important; }
+}
+.print-only { display: none; }
