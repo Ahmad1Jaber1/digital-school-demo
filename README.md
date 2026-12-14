@@ -85,7 +85,7 @@ The presenter panel is never visible to the client unless you open it. It contai
 To change the defaults in code:
 
 - **Seeded school:** `src/data/seed.ts` (`name: روضة النور / Al-Noor Kindergarten`, classes, teachers, children).
-- **Default brand colour:** `DEFAULT_BRAND` in `src/lib/brand.ts`. **AL-JADRIYA logo:** drop a `public/brand/logo.png` and it replaces the built-in SVG mark automatically.
+- **Default brand colour:** `DEFAULT_BRAND` in `src/lib/brand.ts`. **AL-JADRIYA logo:** drop a `src/assets/brand/logo.png` and it replaces the built-in SVG mark automatically.
 - **Closing-slide numbers and contact details:** `src/data/closing.ts`. Every assumption (children, sheets per day, school days, price per sheet, licence price, and so on) is a plain number, and the slide prints the assumptions it used. Fill in `contact.lines` with the phone, email and website to show behind **Contact us**.
 
 ## Recording a 3-minute backup video

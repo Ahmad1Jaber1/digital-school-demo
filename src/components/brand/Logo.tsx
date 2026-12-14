@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef } from 'react';
 import { useUI } from '@/store/ui';
 
 /** Gold interlaced-knot mark (8-point knot made of two interwoven rounded squares). */
@@ -51,12 +51,14 @@ interface LogoProps {
   secretTap?: boolean;
 }
 
+// Optional real logo: drop a PNG at src/assets/brand/logo.png. Resolved at build time, so no 404 probe at runtime.
+const LOGO_PNG = Object.values(import.meta.glob<string>('/src/assets/brand/logo.png', { eager: true, import: 'default', query: '?url' }))[0] ?? null;
+
 /**
- * AL-JADRIYA Robotics logo. Uses /brand/logo.png when present, otherwise the SVG mark + wordmark.
+ * AL-JADRIYA Robotics logo. Uses src/assets/brand/logo.png when present, otherwise the SVG mark + wordmark.
  */
 export function Logo({ tone = 'dark', size = 'md', markOnly = false, className = '', secretTap = true }: LogoProps) {
   const onTap = useFiveTap();
-  const [png, setPng] = useState<'probe' | 'yes' | 'no'>('probe');
   const markSize = size === 'sm' ? 30 : size === 'lg' ? 56 : 40;
   const word = tone === 'light' ? 'text-white' : 'text-navy-800';
 
@@ -68,17 +70,9 @@ export function Logo({ tone = 'dark', size = 'md', markOnly = false, className =
       role="img"
       aria-label="AL-JADRIYA Robotics"
     >
-      {png !== 'no' && (
-        <img
-          src="./brand/logo.png"
-          alt=""
-          className={png === 'yes' ? '' : 'hidden'}
-          style={{ height: markSize * (markOnly ? 1 : 1.2) }}
-          onLoad={() => setPng('yes')}
-          onError={() => setPng('no')}
-        />
-      )}
-      {png !== 'yes' && (
+      {LOGO_PNG ? (
+        <img src={LOGO_PNG} alt="" style={{ height: markSize * (markOnly ? 1 : 1.2) }} />
+      ) : (
         <span className="inline-flex items-center gap-2.5">
           <LogoMark size={markSize} />
           {!markOnly && (

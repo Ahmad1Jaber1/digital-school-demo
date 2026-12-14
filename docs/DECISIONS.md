@@ -9,7 +9,7 @@ Decisions taken without asking, per the build brief ("decide, then note it here"
 | 1 | Project lives in `digital-school-demo/`; specs copied to `docs/`. | Keeps the original spec files untouched next to the project. |
 | 2 | Tailwind **v3.4** (not v4). | The brief asks for tokens in `tailwind.config`; v3 uses that file natively. |
 | 3 | Brand colours are CSS variables holding RGB channels (`--brand-primary: 218 154 43`), and `gold-*` utilities read them. | The branding switcher can recolour the whole app at runtime, with opacity modifiers (`bg-gold-500/15`) still working. The other brand shades are derived from the one picked colour (`src/lib/brand.ts`). |
-| 4 | Logo: the app tries `public/brand/logo.png` first and falls back to the SVG `LogoMark` + "AL-JADRIYA / ROBOTICS" wordmark. | Dropping in the real logo needs no code change. |
+| 4 | Logo: a PNG at `src/assets/brand/logo.png` is picked up at build time (no runtime probe, so no 404 on GitHub Pages); otherwise it falls back to the SVG `LogoMark` + "AL-JADRIYA / ROBOTICS" wordmark. | Dropping in the real logo needs no code change. |
 | 5 | Seed data is generated at runtime by `buildSeed(today)` with a fixed-seed PRNG (mulberry32). | It's identical on every reset, and dates are always relative to the presentation day (2 weeks of history, Sun–Thu school week). |
 | 6 | The store re-seeds automatically when the persisted data is from a different calendar day or schema version. | A demo opened tomorrow never shows a stale "today". |
 | 7 | Featured users: Sara Ahmad (KG2-A), her mother Layla Hassan (parent account), Ms. Rana Al-Khatib (KG2-A homeroom teacher), Ms. Muna Al-Omari (principal). | Matches the demo story. All names are generic and common; avatars are cartoon SVGs. |
